@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glamping Vejr 🏕️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🏕️ Glamping Vejr</h1>
+    <p class="subtitle">14 dages vejr, time for time — skal vi sove ude i teltet?</p>
+
+    <div class="search-box">
+      <input
+        id="location-input"
+        type="text"
+        placeholder="Søg efter lokation…"
+        autocomplete="off"
+        aria-label="Søg lokation">
+      <div id="location-suggestions" class="suggestions" hidden></div>
+    </div>
+
+    <div id="status-line" class="status" role="status"></div>
+  </header>
+
+  <main>
+    <div id="content">
+      <div id="loading" class="notice" hidden>Henter vejr…</div>
+      <div id="error" class="notice error" hidden></div>
+      <div id="season-banner" class="banner" hidden></div>
+      <div class="legend">🌙 <strong>Nat 23:00–07:00</strong>: <span class="legend-chip good">grøn = ok for telt</span> <span class="legend-chip bad">rød = diskvalificerende</span> <span class="legend-chip lightning">⚡ gul blink = lyn/torden</span> · dag-timer (07–22) er neutrale</div>
+      <div id="forecast" hidden></div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Vejrdata fra <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (keyless, gratis).
+    Forecast er et skøn — tjek vejret igen tæt på natten.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
